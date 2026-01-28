@@ -1,0 +1,45 @@
+# UGCForge Backend Dependencies
+
+# Web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Validation & Settings
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Database
+sqlalchemy[asyncio]>=2.0.0
+asyncpg>=0.29.0
+alembic>=1.13.0
+
+# Async/Background tasks
+redis>=5.0.0
+celery>=5.3.0
+
+# HTTP client
+httpx>=0.25.0
+aiofiles>=23.0.0
+
+# Plugin system
+watchdog>=3.0.0
+pyyaml>=6.0.0
+
+# TTS
+elevenlabs>=0.2.0
+
+# ML/AI (for local models)
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# Video processing
+moviepy>=2.2.1
+opencv-python>=4.8.0
+
+# Cloud compute (optional)
+replicate>=0.20.0
+# modal>=0.55.0  # Uncomment for Modal support
+
+# Utilities
+python-dotenv>=1.0.0

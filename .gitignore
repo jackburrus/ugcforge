@@ -1,0 +1,87 @@
+# Environment variables (NEVER commit these)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Node.js / Frontend
+node_modules/
+.next/
+out/
+.nuxt/
+.cache/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Model weights (download separately)
+models/*.pth
+models/*.pt
+models/*.bin
+models/*.onnx
+models/*.safetensors
+*.pth
+*.pt
+*.bin
+*.onnx
+*.safetensors
+
+# Temp files
+/tmp/
+*.tmp
+temp/
+
+# Build outputs
+*.pyc
+*.pyo
+
+# Test/coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Docker
+.docker/
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite3
+
+# Uploads/Generated content
+uploads/
+outputs/
+generated/
+
+# Caddy data (SSL certs)
+caddy_data/
+caddy_config/

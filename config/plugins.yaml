@@ -1,0 +1,102 @@
+# UGCForge Plugin Configuration
+# Each key is a plugin ID, values are settings
+
+plugins:
+  # ─────────────────────────────────────────────────
+  # TTS Plugins (Replicate-based)
+  # ─────────────────────────────────────────────────
+
+  chatterbox:
+    enabled: true
+    priority: 100  # Highest priority = preferred
+    settings:
+      exaggeration: 0.5
+      temperature: 0.8
+      cfg_weight: 0.5
+    timeout_seconds: 120
+
+  edge-tts:
+    enabled: true
+    priority: 50  # Free local fallback
+    settings:
+      voice: "en-US-GuyNeural"
+    timeout_seconds: 30
+
+  elevenlabs:
+    enabled: false  # Disabled - requires API key with credits
+    priority: 90
+    settings:
+      model_id: "eleven_multilingual_v2"
+      stability: 0.5
+      similarity_boost: 0.75
+    timeout_seconds: 60
+
+  # ─────────────────────────────────────────────────
+  # Lip-Sync Plugins (Replicate-based)
+  # ─────────────────────────────────────────────────
+
+  wav2lip:
+    enabled: true
+    priority: 100  # Preferred - fast and cheap ($0.013/run)
+    settings:
+      smooth: true
+      fps: 25
+      resize_factor: 1
+      pads: "0 10 0 0"
+    timeout_seconds: 300
+
+  sadtalker:
+    enabled: true
+    priority: 80  # Higher quality but slower
+    settings:
+      mode: "cloud"
+      preprocess: "crop"
+      still_mode: false
+    max_concurrent: 2
+    timeout_seconds: 300
+
+  # ─────────────────────────────────────────────────
+  # Enhancement Plugins (Replicate-based)
+  # ─────────────────────────────────────────────────
+
+  codeformer:
+    enabled: true
+    priority: 100  # Best quality for degraded faces
+    settings:
+      codeformer_fidelity: 0.5
+      background_enhance: true
+      face_upsample: true
+      upscale: 2
+    timeout_seconds: 300
+
+  gfpgan:
+    enabled: true
+    priority: 80  # Good fallback
+    settings:
+      mode: "cloud"
+      upscale: 2
+      bg_upsampler: "realesrgan"
+    timeout_seconds: 300
+
+# ─────────────────────────────────────────────────
+# Global Settings
+# ─────────────────────────────────────────────────
+
+defaults:
+  tts_provider: "chatterbox"
+  lipsync_provider: "wav2lip"
+  enhance_provider: "codeformer"
+
+# Automatic fallback chain
+fallback_chains:
+  tts:
+    - chatterbox
+    - edge-tts
+
+  lipsync:
+    - wav2lip
+    - sadtalker
+
+  enhance:
+    - codeformer
+    - gfpgan
